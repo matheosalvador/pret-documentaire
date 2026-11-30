@@ -21,13 +21,13 @@ Route::middleware('auth')->group(function () {
     Route::get('/admin', [DashboardController::class, 'admin'])->name('admin');
     Route::get('/loan', [DashboardController::class, 'loan'])->name('loan');
     Route::get('/return', [DashboardController::class, 'return'])->name('return');
-
+    Route::get('/loss', [DashboardController::class, 'loss'])->name('loss');
     // Customer routes
 
     // Admin routes
     Route::post('/loan', [AdminController::class, 'store'])->name('loan.store');
     Route::post('/return', [AdminController::class, 'return'])->name('loan.return');
-
+    Route::post('/loss', [AdminController::class, 'loss'])->name('loan.loss');
 });
 
 require __DIR__.'/auth.php';

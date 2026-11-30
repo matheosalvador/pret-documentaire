@@ -24,6 +24,11 @@ class DashboardController extends Controller
     {
         return view('return');
     }
+
+    public function loss()
+    {
+        return view('loss');
+    }
 }
 
 

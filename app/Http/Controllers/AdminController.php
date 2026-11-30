@@ -16,4 +16,9 @@ Class AdminController extends Controller
     {
         echo "emprunt retourné";
     }
+
+    public function loss(Request $request)
+    {
+        echo "emprunt perdu";
+    }
 }
