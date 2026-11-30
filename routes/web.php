@@ -20,11 +20,14 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->middleware(['auth', 'verified'])->name('dashboard');
     Route::get('/admin', [DashboardController::class, 'admin'])->name('admin');
     Route::get('/loan', [DashboardController::class, 'loan'])->name('loan');
+    Route::get('/return', [DashboardController::class, 'return'])->name('return');
 
     // Customer routes
 
     // Admin routes
     Route::post('/loan', [AdminController::class, 'store'])->name('loan.store');
+    Route::post('/return', [AdminController::class, 'return'])->name('loan.return');
+
 });
 
 require __DIR__.'/auth.php';
