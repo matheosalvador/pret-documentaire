@@ -19,6 +19,11 @@ class DashboardController extends Controller
     {
         return view('loan');
     }
+
+    public function return()
+    {
+        return view('return');
+    }
 }
 
 
