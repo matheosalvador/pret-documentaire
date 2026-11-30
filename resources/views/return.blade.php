@@ -51,7 +51,6 @@
                             class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600
                             transition-all text-sm outline-none bg-gray-50/30 text-gray-700 @error('health_status') border-red-500 @enderror">
                         <option value="">Select health status</option>
-                        <option value="excellent" {{ old('health_status') == 'excellent' ? 'selected' : '' }}>Excellent</option>
                         <option value="good" {{ old('health_status') == 'good' ? 'selected' : '' }}>Good</option>
                         <option value="damaged" {{ old('health_status') == 'damaged' ? 'selected' : '' }}>Damaged</option>
                     </select>
