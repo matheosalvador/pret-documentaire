@@ -12,16 +12,62 @@
         <form method="POST" action="{{ route('loan.loss') }}" class="p-8 space-y-5">
             @csrf
 
-            <!-- Loan Concern -->
+            <!-- Borrower -->
             <div>
-                <label for="loan_concern" class="block text-sm font-medium text-gray-700 mb-1">Loan Concern</label>
-                <input id="loan_concern" type="text" name="loan_concern" value="{{ old('loan_concern') }}" required autofocus
-                       placeholder="e.g., The Great Gatsby"
-                       class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 transition-all text-sm outline-none bg-gray-50/30 @error('loan_concern') border-red-500 @enderror">
-                @error('loan_concern')
+                <label for="borrower" class="block text-sm font-medium text-gray-700 mb-1">Borrower</label>
+                <select id="borrower" name="borrower" required
+                        class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 transition-all text-sm outline-none bg-gray-50/30 @error('borrower') border-red-500 @enderror">
+                    <option value="">Select a member</option>
+                    @foreach ($adherents as $adherent)
+                        <option value="{{ $adherent['name'] }}" {{ old('borrower') == $adherent['name'] ? 'selected' : '' }}>
+                            {{ $adherent['name'] }} — {{ $adherent['email'] }}
+                        </option>
+                    @endforeach
+                </select>
+                @error('borrower')
                     <p class="mt-1.5 text-xs text-red-600 font-medium">{{ $message }}</p>
                 @enderror
             </div>
+
+            <!-- Loan Concern -->
+            <div>
+                <label for="loan_concern" class="block text-sm font-medium text-gray-700 mb-1">Loan Concern</label>
+                <select id="loan_concern" name="loan_concern" required autofocus class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 transition-all text-sm outline-none bg-gray-50/30">
+                    <option value="">Select the loan concerned</option>
+                    @foreach ($prets as $pret)
+                        <option value="{{ $pret['id'] }}" data-borrower="{{ $pret['borrower'] }}" {{ old('loan_active') == $pret['id'] ? 'selected' : '' }}>
+                            #{{ $pret['id'] }} — {{ $pret['document_title'] }}, prêté le {{ $pret['loan_date'] }}
+                        </option>
+                    @endforeach
+                </select>
+            </div>
+
+            <script>
+                (function () {
+                    const borrowerSelect = document.getElementById('borrower');
+                    const loanSelect = document.getElementById('loan_concern');
+
+                    function filterLoans() {
+                        const selectedBorrower = borrowerSelect.value;
+
+                        loanSelect.querySelectorAll('option[data-borrower]').forEach(function (option) {
+                            const match = selectedBorrower === '' || option.dataset.borrower === selectedBorrower;
+                            option.hidden = !match;
+                            option.disabled = !match;
+                        });
+
+                        const selectedOption = loanSelect.selectedOptions[0];
+                        if (selectedOption && selectedOption.hidden) {
+                            loanSelect.value = '';
+                        }
+                    }
+
+                    borrowerSelect.addEventListener('change', filterLoans);
+                    // Réapplique le filtrage au chargement (cas old('borrower') après échec de validation)
+                    filterLoans();
+                })();
+            </script>
+
 
             <!-- Reason -->
             <div>

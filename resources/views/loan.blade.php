@@ -15,9 +15,15 @@
             <!-- Borrower -->
             <div>
                 <label for="borrower" class="block text-sm font-medium text-gray-700 mb-1">Borrower</label>
-                <input id="borrower" type="text" name="borrower" value="{{ old('borrower') }}" required
-                       placeholder="Full name"
-                       class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 transition-all text-sm outline-none bg-gray-50/30 @error('borrower') border-red-500 @enderror">
+                <select id="borrower" name="borrower" required
+                        class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 transition-all text-sm outline-none bg-gray-50/30 @error('borrower') border-red-500 @enderror">
+                    <option value="">Select a member</option>
+                    @foreach ($adherents as $adherent)
+                        <option value="{{ $adherent['name'] }}" {{ old('borrower') == $adherent['name'] ? 'selected' : '' }}>
+                            {{ $adherent['name'] }} — {{ $adherent['email'] }}
+                        </option>
+                    @endforeach
+                </select>
                 @error('borrower')
                     <p class="mt-1.5 text-xs text-red-600 font-medium">{{ $message }}</p>
                 @enderror
@@ -26,9 +32,16 @@
             <!-- Document Title -->
             <div>
                 <label for="document_title" class="block text-sm font-medium text-gray-700 mb-1">Document Title</label>
-                <input id="document_title" type="text" name="document_title" value="{{ old('document_title') }}" required autofocus
-                       placeholder="e.g., The Great Gatsby"
-                       class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 transition-all text-sm outline-none bg-gray-50/30 @error('document_title') border-red-500 @enderror">
+                <select id="document_title" name="document_title" required autofocus
+                        class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 transition-all text-sm outline-none bg-gray-50/30 @error('document_title') border-red-500 @enderror">
+                    <option value="">Select a document</option>
+                    @foreach ($documents as $document)
+                        @continue($document['health'] === 'damaged')
+                        <option value="{{ $document['name'] }}" {{ old('document_title') == $document['name'] ? 'selected' : '' }}>
+                            {{ $document['name'] }} — {{ $document['author'] }})
+                        </option>
+                    @endforeach
+                </select>
                 @error('document_title')
                     <p class="mt-1.5 text-xs text-red-600 font-medium">{{ $message }}</p>
                 @enderror
@@ -39,6 +52,10 @@
                 <label for="loan_date" class="block text-sm font-medium text-gray-700 mb-1">Loan Date</label>
                 <input id="loan_date" type="date" name="loan_date" value="{{ old('loan_date') }}" required
                        class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 transition-all text-sm outline-none bg-gray-50/30 text-gray-700 @error('loan_date') border-red-500 @enderror">
+                        <!-- autofilled date with today's date -->
+                <script>
+                    document.getElementById('loan_date').value = new Date().toISOString().split('T')[0];
+                </script>
                 @error('loan_date')
                     <p class="mt-1.5 text-xs text-red-600 font-medium">{{ $message }}</p>
                 @enderror
