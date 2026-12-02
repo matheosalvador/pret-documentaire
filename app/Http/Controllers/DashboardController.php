@@ -4,6 +4,10 @@ namespace App\Http\Controllers;
 
 class DashboardController extends Controller
 {
+    private function loadDb(): array
+    {
+        return require database_path('db.php');
+    }
 
     public function index()
     {
@@ -17,12 +21,34 @@ class DashboardController extends Controller
 
     public function loan()
     {
-        return view('loan');
+        $db = $this->loadDb();
+
+        return view('loan', [
+            'adherents' => $db['adherents'],
+            'documents' => $db['documents'],
+        ]);
     }
 
     public function return()
     {
-        return view('return');
+        $db = $this->loadDb();
+        $pretsActifs = array_filter($db['prets'], fn ($p) => $p['return_date'] === null);
+
+        return view('return', [
+            'prets' => $pretsActifs,
+            'adherents' => $db['adherents'],
+        ]);
+    }
+
+    public function loss()
+    {
+        $db = $this->loadDb();
+        $pretsActifs = array_filter($db['prets'], fn ($p) => $p['return_date'] === null);
+
+        return view('loss', [
+            'prets' => $pretsActifs,
+            'adherents' => $db['adherents'],
+        ]);
     }
 }
 
